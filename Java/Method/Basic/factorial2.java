@@ -1,0 +1,24 @@
+import java.util.Scanner;
+
+public class factorial2 {
+    static int factorial(int num)
+    {
+        int fact=1;
+     
+    for (int i=1;i<=num;i++)
+    {
+        fact = fact * i;
+    }
+    return fact;
+    }
+    public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("enter a number :");
+    int num = sc.nextInt();
+    int fact = factorial(num);
+    System.out.println(num + "! = " + fact);
+    
+    sc.close();
+
+    }
+}

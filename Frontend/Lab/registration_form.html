@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration Form</title>
+    <style>
+      body {
+        background-color: #f0f2f5;
+        font-family: Arial, sans-serif;
+        color: #333;
+      }
+
+      h2 {
+        background-color: #004aad;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        margin: 0;
+      }
+
+      form {
+        background-color: white;
+        width: 50%;
+        margin: 30px auto;
+        padding: 30px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin: 15px 0 5px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="date"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+
+      input[type="radio"],
+      input[type="checkbox"] {
+        margin-right: 5px;
+      }
+
+      .btn {
+        background-color: #004aad;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        margin: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+
+      .btn:hover {
+        background-color: #002f80;
+      }
+
+      #output {
+        width: 50%;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #e6f0ff;
+        border: 1px solid #004aad;
+        border-radius: 10px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>User Registration Form</h2>
+
+    <form id="regForm">
+      <label for="name">Full Name:</label>
+      <input
+        type="text"
+        id="name"
+        placeholder="Enter your full name"
+        required
+      />
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required />
+
+      <label>Gender:</label>
+      <input type="radio" id="male" name="gender" value="Male" /> Male
+      <input type="radio" id="female" name="gender" value="Female" /> Female
+      <input type="radio" id="other" name="gender" value="Other" /> Other
+
+      <label for="email">Email ID:</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="example@domain.com"
+        required
+      />
+
+      <label for="mobile">Mobile No.:</label>
+      <input
+        type="number"
+        id="mobile"
+        placeholder="Enter your mobile number"
+        required
+      />
+
+      <label for="address">Address:</label>
+      <textarea
+        id="address"
+        rows="3"
+        placeholder="Enter your full address"
+      ></textarea>
+
+      <label for="state">State:</label>
+      <select id="state" required>
+        <option value="">--Select State--</option>
+        <option>Gujarat</option>
+        <option>Maharashtra</option>
+        <option>Rajasthan</option>
+        <option>Punjab</option>
+        <option>Kerala</option>
+        <option>Tamil Nadu</option>
+        <option>Karnataka</option>
+        <option>Other</option>
+      </select>
+
+      <label>Education Qualification:</label>
+      <input type="checkbox" name="edu" value="10th" /> 10th
+      <input type="checkbox" name="edu" value="12th" /> 12th
+      <input type="checkbox" name="edu" value="Diploma" /> Diploma
+      <input type="checkbox" name="edu" value="Graduation" /> Graduation
+      <input type="checkbox" name="edu" value="Post Graduation" /> Post
+      Graduation
+
+      <label for="occupation">Occupation:</label>
+      <input type="text" id="occupation" placeholder="Enter your occupation" />
+
+      <label for="bio">Short Bio:</label>
+      <textarea
+        id="bio"
+        rows="3"
+        placeholder="Tell us about yourself"
+      ></textarea>
+
+      <div align="center">
+        <button type="button" class="btn" onclick="displayInfo()">
+          Submit
+        </button>
+        <input type="reset" class="btn" value="Reset" />
+      </div>
+    </form>
+
+    <div id="output"></div>
+
+    <script>
+      function displayInfo() {
+        const name = document.getElementById("name").value;
+        const dob = document.getElementById("dob").value;
+        let gender = "";
+        if (document.getElementById("male").checked) gender = "Male";
+        else if (document.getElementById("female").checked) gender = "Female";
+        else if (document.getElementById("other").checked) gender = "Other";
+
+        const email = document.getElementById("email").value;
+        const mobile = document.getElementById("mobile").value;
+        const address = document.getElementById("address").value;
+        const state = document.getElementById("state").value;
+
+        // Education checkboxes
+        const eduChecks = document.querySelectorAll(
+          'input[name="edu"]:checked'
+        );
+        const education =
+          Array.from(eduChecks)
+            .map((e) => e.value)
+            .join(", ") || "None";
+
+        const occupation = document.getElementById("occupation").value;
+        const bio = document.getElementById("bio").value;
+
+        const info = `
+        <strong>Full Name:</strong> ${name}<br>
+        <strong>Date of Birth:</strong> ${dob}<br>
+        <strong>Gender:</strong> ${gender}<br>
+        <strong>Email:</strong> ${email}<br>
+        <strong>Mobile:</strong> ${mobile}<br>
+        <strong>Address:</strong> ${address}<br>
+        <strong>State:</strong> ${state}<br>
+        <strong>Education:</strong> ${education}<br>
+        <strong>Occupation:</strong> ${occupation}<br>
+        <strong>Bio:</strong> ${bio}
+      `;
+
+        document.getElementById("output").innerHTML = info;
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+    </script>
+  </body>
+</html>
